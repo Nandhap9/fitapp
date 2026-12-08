@@ -1,0 +1,6 @@
+{
+  "name": "FitLife AI",
+  "description": "Personalized AI-powered fitness, workout, hydration, and monthly nutrition coaching platform.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

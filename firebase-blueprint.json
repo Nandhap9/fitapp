@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personalized fitness profile, biometrics, nutrition targets, and preferences for a FitLife AI user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["female", "male", "non-binary", "prefer-not-to-say"] },
+        "heightCm": { "type": "number" },
+        "currentWeightKg": { "type": "number" },
+        "startingWeightKg": { "type": "number" },
+        "targetWeightKg": { "type": "number" },
+        "fitnessGoal": { "type": "string", "enum": ["weight_loss", "weight_gain", "maintain", "muscle_building"] },
+        "activityLevel": { "type": "string", "enum": ["sedentary", "lightly_active", "moderately_active", "very_active"] },
+        "experienceLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "foodPreference": { "type": "string", "enum": ["vegetarian", "non_vegetarian", "vegan", "eggetarian"] },
+        "allergies": { "type": "string", "maxLength": 300 },
+        "workoutLocation": { "type": "string", "enum": ["home", "gym"] },
+        "workoutDurationMin": { "type": "number" },
+        "workoutDaysPerWeek": { "type": "number" },
+        "waterGoalMl": { "type": "number" },
+        "onboardingCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "age", "heightCm", "currentWeightKg", "targetWeightKg", "fitnessGoal", "activityLevel", "experienceLevel", "foodPreference", "workoutLocation", "workoutDurationMin", "workoutDaysPerWeek", "waterGoalMl", "onboardingCompleted"]
+    },
+    "FoodEntry": {
+      "title": "FoodEntry",
+      "description": "Logged food item in the user's daily food diary.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snacks"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "servingSize": { "type": "string", "maxLength": 80 },
+        "quantity": { "type": "number" },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "isEstimated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "date", "mealType", "name", "servingSize", "quantity", "calories", "proteinG", "carbsG", "fatG", "fiberG"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed workout session record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "category": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 140 },
+        "durationMin": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "exercisesCompleted": { "type": "number" },
+        "setsCompleted": { "type": "number" },
+        "feedback": { "type": "string", "enum": ["easy", "just_right", "hard"] }
+      },
+      "required": ["uid", "date", "category", "title", "durationMin", "caloriesBurned", "exercisesCompleted", "setsCompleted"]
+    },
+    "WaterEntry": {
+      "title": "WaterEntry",
+      "description": "Hydration log entry in milliliters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "amountMl": { "type": "number" },
+        "timeLabel": { "type": "string", "maxLength": 20 }
+      },
+      "required": ["uid", "date", "amountMl", "timeLabel"]
+    },
+    "WeightEntry": {
+      "title": "WeightEntry",
+      "description": "Body weight and optional body measurement log.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "weightKg": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "hipsCm": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["uid", "date", "weightKg"]
+    },
+    "DailyMetrics": {
+      "title": "DailyMetrics",
+      "description": "Daily steps, sleep hours, and completed meal slots for a date.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "steps": { "type": "number" },
+        "sleepHours": { "type": "number" },
+        "completedMealSlots": { "type": "array" }
+      },
+      "required": ["uid", "date", "steps", "sleepHours"]
+    },
+    "RoutineSchedule": {
+      "title": "RoutineSchedule",
+      "description": "User's daily fitness and hydration routine timings and reminder preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "remindersEnabled": { "type": "boolean" },
+        "slots": { "type": "array" }
+      },
+      "required": ["uid", "remindersEnabled", "slots"]
+    },
+    "FavoriteMeal": {
+      "title": "FavoriteMeal",
+      "description": "Saved favorite food item for quick logging.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "servingSize": { "type": "string", "maxLength": 80 },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" }
+      },
+      "required": ["uid", "name", "servingSize", "calories", "proteinG", "carbsG", "fatG", "fiberG"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user fitness profile and target settings."
+    },
+    "/users/{userId}/foodLogs/{entryId}": {
+      "schema": { "$ref": "#/entities/FoodEntry" },
+      "description": "Owner-only daily food log entries."
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Owner-only completed workout logs."
+    },
+    "/users/{userId}/waterLogs/{entryId}": {
+      "schema": { "$ref": "#/entities/WaterEntry" },
+      "description": "Owner-only hydration entries."
+    },
+    "/users/{userId}/weightLogs/{entryId}": {
+      "schema": { "$ref": "#/entities/WeightEntry" },
+      "description": "Owner-only weight and body measurement entries."
+    },
+    "/users/{userId}/dailyMetrics/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyMetrics" },
+      "description": "Owner-only daily steps, sleep, and meal completion records keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/RoutineSchedule" },
+      "description": "Owner-only routine timings and hydration reminder settings."
+    },
+    "/users/{userId}/favoriteMeals/{favId}": {
+      "schema": { "$ref": "#/entities/FavoriteMeal" },
+      "description": "Owner-only saved favorite meals."
+    }
+  }
+}
